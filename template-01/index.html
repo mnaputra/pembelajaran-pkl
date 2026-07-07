@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!-- DOCTYPE memberitahu browser bahwa ini adalah dokumen HTML5 (versi terbaru HTML) -->
+
+<html lang="id">
+<!-- Tag <html> adalah elemen utama (root) yang membungkus seluruh isi halaman -->
+<!-- Atribut lang="id" menandakan bahwa bahasa konten halaman ini adalah Bahasa Indonesia -->
+
+<head>
+    <!-- Bagian <head> berisi informasi tentang halaman, BUKAN konten yang tampil di layar -->
+    <!-- Di sini kita mengatur judul tab browser, charset, dan menghubungkan file CSS -->
+
+    <meta charset="UTF-8">
+    <!-- charset UTF-8 agar huruf Indonesia (é, ü, dll.) dan simbol bisa ditampilkan dengan benar -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport membuat website responsif (tampilan menyesuaikan ukuran layar HP/tablet) -->
+
+    <title>Template 01 — Struktur Website</title>
+    <!-- <title> menentukan teks yang muncul di tab/judul browser -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Menghubungkan file CSS eksternal agar tampilan halaman bisa diatur dari style.css -->
+</head>
+
+<body>
+    <!-- <body> berisi SEMUA konten yang akan ditampilkan kepada pengunjung website -->
+    <!-- Template ini adalah ONE PAGE = satu halaman dengan banyak section (bagian) -->
+    <!-- Setiap section diberi warna berbeda di CSS agar siswa mudah mengenali strukturnya -->
+
+    <!-- ============================================================
+         SECTION 1: NAVBAR (Navigation Bar)
+         ============================================================
+         FUNGSI  : Menu navigasi di bagian paling atas halaman
+         TAG HTML: <header> — elemen semantik untuk bagian kepala/atas halaman
+         WARNA   : Biru tua (lihat class .navbar di style.css)
+
+         KENAPA PAKAI <header>?
+         - Lebih mudah dibaca oleh manusia DAN mesin pencari (Google)
+         - Menandakan bahwa ini adalah area navigasi utama, bukan konten biasa
+         ============================================================ -->
+    <header class="navbar">
+        <!-- class="navbar" dipakai agar CSS bisa mengatur tampilan bagian ini -->
+        <!-- class bisa dipakai berkali-kali, berbeda dengan id yang harus unik -->
+
+        <div class="container navbar-inner">
+            <!-- <div> adalah pembungkus umum (container) untuk mengelompokkan elemen -->
+            <!-- class "container" membatasi lebar konten agar tidak terlalu lebar di layar besar -->
+            <!-- class "navbar-inner" mengatur posisi logo dan menu agar berjajar kiri-kanan -->
+
+            <a href="#" class="logo">Logo</a>
+            <!-- <a> = anchor/link, untuk membuat tautan ke halaman lain atau bagian dalam halaman -->
+            <!-- href="#" artinya link belum mengarah ke mana-mana (placeholder untuk latihan) -->
+            <!-- Biasanya diisi nama website atau gambar logo -->
+
+            <nav>
+                <!-- <nav> = elemen semantik khusus untuk menu navigasi -->
+                <!-- Semua link menu utama sebaiknya berada di dalam <nav> -->
+
+                <ul class="nav-links">
+                    <!-- <ul> = unordered list (daftar tanpa nomor) -->
+                    <!-- Menu navigasi sering dibuat dengan <ul> dan <li> agar rapi dan terstruktur -->
+
+                    <li><a href="#hero">Beranda</a></li>
+                    <!-- <li> = list item (satu item dalam daftar) -->
+                    <!-- href="#hero" mengarah ke section dengan id="hero" di halaman yang sama -->
+                    <!-- Tanda # di depan nama = anchor link (loncat ke bagian tertentu dalam satu halaman) -->
+
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <span class="section-label">NAVBAR</span>
+        <!-- Label ini HANYA untuk pembelajaran, menunjukkan nama section di pojok kanan -->
+        <!-- Bisa dihapus nanti saat website sudah siap dipublikasikan -->
+    </header>
+
+    <main>
+        <!-- <main> membungkus konten UTAMA halaman (bukan navbar dan footer) -->
+        <!-- Setiap website sebaiknya hanya punya SATU tag <main> -->
+
+        <!-- ============================================================
+             SECTION 2: HERO
+             ============================================================
+             FUNGSI  : Bagian pembuka / pertama yang dilihat pengunjung
+             TAG HTML: <section> — membagi halaman menjadi bagian-bagian tematik
+             WARNA   : Ungu (lihat class .hero di style.css)
+
+             KENAPA PENTING?
+             - Memberi kesan pertama kepada pengunjung
+             - Biasanya berisi judul besar, kalimat singkat, dan tombol ajakan (CTA)
+             ============================================================ -->
+        <section id="hero" class="hero">
+            <!-- id="hero" harus UNIK — dipakai sebagai target link dari navbar (href="#hero") -->
+            <!-- Satu elemen boleh punya id DAN class sekaligus -->
+
+            <div class="container">
+                <h1>Selamat Datang di Website Saya</h1>
+                <!-- <h1> = heading level 1, judul TERBESAR dan TERPENTING di halaman -->
+                <!-- Setiap halaman idealnya hanya punya SATU <h1> -->
+
+                <p>Ini adalah bagian <strong>Hero</strong> — area pertama yang dilihat pengunjung.</p>
+                <!-- <p> = paragraf untuk teks biasa -->
+                <!-- <strong> membuat teks menjadi tebal (bold) untuk penekanan -->
+
+                <a href="#tentang" class="btn">Pelajari Lebih Lanjut</a>
+                <!-- Tombol ajakan (CTA = Call To Action) yang mengarah ke section Tentang -->
+                <!-- class "btn" mengatur tampilan agar terlihat seperti tombol (diatur di CSS) -->
+            </div>
+            <span class="section-label">HERO</span>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: TENTANG
+             ============================================================
+             FUNGSI  : Menjelaskan siapa Anda / apa tujuan website ini
+             TAG HTML: <section>
+             WARNA   : Hijau muda (lihat class .tentang di style.css)
+
+             LATIHAN UNTUK SISWA:
+             - Ganti teks di bawah dengan profil diri atau deskripsi proyek PKL
+             ============================================================ -->
+        <section id="tentang" class="tentang">
+            <div class="container">
+                <h2>Tentang Kami</h2>
+                <!-- <h2> = heading level 2, sub-judul di bawah <h1> -->
+                <!-- Urutan heading harus berurutan: h1 → h2 → h3 (jangan loncat level) -->
+
+                <p>
+                    Bagian ini berisi informasi singkat. Murid dapat mengganti teks ini
+                    dengan deskripsi proyek atau profil mereka sendiri.
+                </p>
+            </div>
+            <span class="section-label">TENTANG</span>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: LAYANAN
+             ============================================================
+             FUNGSI  : Menampilkan daftar layanan, fitur, atau keunggulan
+             TAG HTML: <section> berisi beberapa <article>
+             WARNA   : Kuning (lihat class .layanan di style.css)
+
+             KENAPA PAKAI <article>?
+             - Setiap kartu layanan adalah konten yang berdiri sendiri
+             - <article> cocok untuk konten yang bisa dibaca terpisah (misal: satu layanan)
+             ============================================================ -->
+        <section id="layanan" class="layanan">
+            <div class="container">
+                <h2>Layanan Kami</h2>
+
+                <div class="card-grid">
+                    <!-- card-grid mengatur kartu-kartu agar tersusun dalam grid (kotak-kotak rapi) -->
+                    <!-- Pengaturan grid ada di file style.css -->
+
+                    <article class="card">
+                        <h3>Layanan 1</h3>
+                        <!-- <h3> = heading level 3, judul di dalam kartu layanan -->
+                        <p>Deskripsi singkat layanan pertama.</p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Layanan 2</h3>
+                        <p>Deskripsi singkat layanan kedua.</p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Layanan 3</h3>
+                        <p>Deskripsi singkat layanan ketiga.</p>
+                    </article>
+                    <!-- Siswa bisa menambah atau mengurangi jumlah <article class="card"> -->
+                </div>
+            </div>
+            <span class="section-label">LAYANAN</span>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: GALERI
+             ============================================================
+             FUNGSI  : Menampilkan gambar, foto hasil kerja, atau portofolio
+             TAG HTML: <section> berisi <div> sebagai placeholder gambar
+             WARNA   : Oranye/salmon (lihat class .galeri di style.css)
+
+             LATIHAN UNTUK SISWA:
+             - Ganti <div class="galeri-item"> dengan tag <img src="foto.jpg" alt="...">
+             - Atribut alt WAJIB diisi untuk aksesibilitas (pembaca layar/tunanetra)
+             ============================================================ -->
+        <section id="galeri" class="galeri">
+            <div class="container">
+                <h2>Galeri</h2>
+
+                <div class="galeri-grid">
+                    <!-- galeri-grid menyusun item galeri dalam beberapa kolom -->
+                    <div class="galeri-item">Gambar 1</div>
+                    <!-- Saat ini masih placeholder teks. Nanti bisa diganti dengan <img> -->
+                    <div class="galeri-item">Gambar 2</div>
+                    <div class="galeri-item">Gambar 3</div>
+                    <div class="galeri-item">Gambar 4</div>
+                </div>
+            </div>
+            <span class="section-label">GALERI</span>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6: KONTAK
+             ============================================================
+             FUNGSI  : Formulir agar pengunjung bisa mengirim pesan
+             TAG HTML: <section> berisi <form>
+             WARNA   : Biru muda (lihat class .kontak di style.css)
+
+             ELEMEN FORM PENTING:
+             - <label>  : keterangan nama field (harus dihubungkan dengan for="id")
+             - <input>  : kolom isian satu baris (teks, email, dll.)
+             - <textarea>: kolom isian banyak baris (untuk pesan panjang)
+             - <button> : tombol untuk mengirim data form
+             ============================================================ -->
+        <section id="kontak" class="kontak">
+            <div class="container">
+                <h2>Hubungi Kami</h2>
+
+                <form class="kontak-form">
+                    <!-- <form> membungkus semua input yang akan dikirim sebagai satu data -->
+                    <!-- Form ini masih latihan — belum terhubung ke server/backend -->
+
+                    <label for="nama">Nama</label>
+                    <!-- for="nama" harus sama dengan id pada <input> di bawahnya -->
+                    <!-- Jika diklik, kursor akan langsung pindah ke input yang sesuai -->
+
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama">
+                    <!-- type="text"  → menerima teks biasa -->
+                    <!-- id="nama"      → penanda unik, dihubungkan dengan <label for="nama"> -->
+                    <!-- name="nama"    → nama data saat form dikirim ke server -->
+                    <!-- placeholder  → teks abu-abu petunjuk di dalam kolom input -->
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com">
+                    <!-- type="email" → browser akan memvalidasi format email secara otomatis -->
+
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda..."></textarea>
+                    <!-- <textarea> untuk input teks panjang (bisa lebih dari satu baris) -->
+                    <!-- rows="4" menentukan tinggi awal textarea (4 baris) -->
+
+                    <button type="submit" class="btn">Kirim Pesan</button>
+                    <!-- type="submit" → tombol untuk mengirim isian form -->
+                </form>
+            </div>
+            <span class="section-label">KONTAK</span>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         SECTION 7: FOOTER
+         ============================================================
+         FUNGSI  : Bagian paling bawah halaman
+         TAG HTML: <footer> — elemen semantik untuk kaki halaman
+         WARNA   : Abu gelap (lihat class .footer di style.css)
+
+         ISI UMUM FOOTER:
+         - Hak cipta (copyright)
+         - Nama website / sekolah
+         - Link sosial media (opsional)
+         ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Nama Website. Template Pembelajaran PKL.</p>
+            <!-- &copy; adalah HTML entity yang menampilkan simbol © (copyright) -->
+        </div>
+        <span class="section-label">FOOTER</span>
+    </footer>
+
+</body>
+</html>

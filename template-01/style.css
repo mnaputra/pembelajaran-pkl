@@ -1,0 +1,420 @@
+/* ============================================================
+   TEMPLATE 01 — STRUKTUR WEBSITE (PEMBELAJARAN PKL)
+   ============================================================
+   File ini mengatur TAMPILAN (visual) halaman website.
+
+   CARA KERJA HTML + CSS:
+   - HTML  → struktur & isi konten (apa yang ada di halaman)
+   - CSS   → tampilan & gaya (warna, ukuran, posisi, jarak)
+
+   PETUNJUK WARNA UNTUK SISWA:
+   Setiap section diberi warna berbeda agar mudah dibedakan.
+   Saat website sudah jadi, warna bisa diganti sesuai tema proyek.
+
+   URUTAN SECTION (dari atas ke bawah):
+   1. Navbar  → Biru tua
+   2. Hero    → Ungu
+   3. Tentang → Hijau muda
+   4. Layanan → Kuning
+   5. Galeri  → Oranye
+   6. Kontak  → Biru muda
+   7. Footer  → Abu gelap
+   ============================================================ */
+
+
+/* ============================================================
+   BAGIAN A: RESET & STYLE DASAR
+   ============================================================
+   Reset menghapus jarak bawaan browser agar tampilan konsisten
+   di Chrome, Firefox, Edge, dan browser lain.
+   ============================================================ */
+
+/* Selector * artinya "semua elemen" di halaman */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* border-box: lebar elemen sudah termasuk padding & border */
+  margin: 0;
+  /* margin: jarak LUAR elemen — direset ke 0 */
+  padding: 0;
+  /* padding: jarak DALAM elemen — direset ke 0 */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Saat klik menu navbar, perpindahan ke section terasa halus (tidak langsung loncat) */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* font-family menentukan jenis huruf untuk seluruh halaman */
+  line-height: 1.6;
+  /* line-height mengatur jarak antar baris teks agar mudah dibaca */
+  color: #1a1a2e;
+  /* color mengatur warna teks default (hex color: #RRGGBB) */
+}
+
+a {
+  text-decoration: none;
+  /* Menghilangkan garis bawah bawaan pada link */
+  color: inherit;
+  /* Link mengikuti warna teks elemen induknya */
+}
+
+ul {
+  list-style: none;
+  /* Menghilangkan bullet/titik bawaan pada daftar <ul> */
+}
+
+img {
+  max-width: 100%;
+  /* Gambar tidak akan melebihi lebar container induknya */
+  display: block;
+  /* Menghilangkan ruang kosong kecil di bawah gambar */
+}
+
+
+/* ============================================================
+   BAGIAN B: KOMPONEN UMUM (dipakai di banyak section)
+   ============================================================ */
+
+/* --- .container ---
+   Membatasi lebar konten agar tidak terlalu lebar di monitor besar.
+   Dipakai di dalam setiap section. */
+.container {
+  width: 90%;
+  /* Konten memakai 90% lebar layar */
+  max-width: 1100px;
+  /* Lebar maksimal 1100px — di layar lebar konten tetap rapi di tengah */
+  margin: 0 auto;
+  /* margin kiri-kanan auto = konten berada di tengah halaman */
+}
+
+/* --- .section-label ---
+   Label kecil di pojok kanan atas setiap section.
+   HANYA untuk pembelajaran — bantu siswa mengenali nama section. */
+.section-label {
+  position: absolute;
+  /* absolute: posisi relatif terhadap elemen induk yang punya position: relative */
+  top: 12px;
+  right: 16px;
+  padding: 4px 12px;
+  /* padding: jarak dalam (atas-bawah 4px, kiri-kanan 12px) */
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  /* border-radius membuat sudut melengkung */
+  background: rgba(0, 0, 0, 0.25);
+  /* rgba = warna dengan transparansi (angka terakhir 0.25 = 25% opacity) */
+  color: #fff;
+  pointer-events: none;
+  /* Label tidak bisa diklik — tidak mengganggu interaksi pengguna */
+}
+
+
+/* ============================================================
+   SECTION 1: NAVBAR — Warna Biru Tua (#1e3a5f)
+   ============================================================
+   HTML: <header class="navbar">
+   Fungsi: Menu navigasi tetap di atas saat halaman di-scroll
+   ============================================================ */
+.navbar {
+  position: sticky;
+  /* sticky: navbar menempel di atas saat pengunjung scroll ke bawah */
+  top: 0;
+  /* Jarak 0 dari atas layar saat menempel */
+  z-index: 100;
+  /* z-index menentukan lapisan — nilai besar = di depan elemen lain */
+  background-color: #1e3a5f;
+  color: #ffffff;
+  padding: 1rem 0;
+  /* 1rem ≈ 16px — rem adalah satuan relatif terhadap ukuran font root */
+}
+
+.navbar-inner {
+  display: flex;
+  /* flex: menyusun elemen anak secara horizontal (kiri-kanan) */
+  justify-content: space-between;
+  /* Logo di kiri, menu di kanan */
+  align-items: center;
+  /* Elemen anak disejajarkan secara vertikal di tengah */
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  /* font-weight 700 = tebal (bold) */
+}
+
+.nav-links {
+  display: flex;
+  /* Menu link disusun horizontal, bukan vertikal */
+  gap: 1.5rem;
+  /* gap: jarak antar item menu */
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+  /* :hover = style yang aktif saat kursor mouse berada di atas link */
+}
+
+
+/* ============================================================
+   SECTION 2: HERO — Warna Ungu (#6c5ce7)
+   ============================================================
+   HTML: <section id="hero" class="hero">
+   Fungsi: Area pembuka dengan judul besar dan tombol ajakan
+   ============================================================ */
+.hero {
+  position: relative;
+  /* relative: diperlukan agar .section-label bisa diposisikan di dalam section ini */
+  background-color: #6c5ce7;
+  color: #ffffff;
+  text-align: center;
+  /* Teks dan elemen di tengah secara horizontal */
+  padding: 6rem 0;
+  /* Padding atas-bawah besar agar area hero terasa lapang */
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  /* margin-bottom: jarak bawah judul sebelum paragraf */
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  /* opacity 0.9 = sedikit transparan agar tidak terlalu kontras dengan background */
+}
+
+/* --- .btn (tombol) ---
+   Class ini dipakai ulang di Hero dan Form Kontak */
+.btn {
+  display: inline-block;
+  /* inline-block: bisa diberi padding & margin seperti block, tapi tetap sebaris */
+  padding: 0.75rem 1.75rem;
+  background-color: #ffffff;
+  color: #6c5ce7;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  /* cursor: pointer menampilkan ikon tangan saat mouse di atas tombol */
+  transition: transform 0.2s;
+  /* transition: animasi halus saat properti berubah (durasi 0.2 detik) */
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  /* Saat di-hover, tombol membesar 5% — memberi feedback visual ke pengguna */
+}
+
+
+/* ============================================================
+   SECTION 3: TENTANG — Warna Hijau Muda (#a8e6cf)
+   ============================================================
+   HTML: <section id="tentang" class="tentang">
+   Fungsi: Menampilkan informasi singkat tentang website/proyek
+   ============================================================ */
+.tentang {
+  position: relative;
+  background-color: #a8e6cf;
+  color: #1a3c34;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.tentang h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.tentang p {
+  max-width: 600px;
+  /* Membatasi lebar paragraf agar tidak terlalu panjang di layar lebar */
+  margin: 0 auto;
+  /* Paragraf berada di tengah */
+  font-size: 1.05rem;
+}
+
+
+/* ============================================================
+   SECTION 4: LAYANAN — Warna Kuning (#ffeaa7)
+   ============================================================
+   HTML: <section id="layanan" class="layanan">
+   Fungsi: Menampilkan kartu-kartu layanan dalam susunan grid
+   ============================================================ */
+.layanan {
+  position: relative;
+  background-color: #ffeaa7;
+  color: #4a3f00;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.layanan h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.card-grid {
+  display: grid;
+  /* CSS Grid: menyusun item dalam baris dan kolom secara otomatis */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  /* auto-fit: jumlah kolom menyesuaikan lebar layar */
+  /* minmax(250px, 1fr): tiap kolom minimal 250px, sisanya dibagi rata */
+  gap: 1.5rem;
+  /* Jarak antar kartu */
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.6);
+  /* Background putih semi-transparan agar kontras dengan kuning */
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: left;
+  /* Teks dalam kartu rata kiri agar lebih mudah dibaca */
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+
+/* ============================================================
+   SECTION 5: GALERI — Warna Oranye/Salmon (#fab1a0)
+   ============================================================
+   HTML: <section id="galeri" class="galeri">
+   Fungsi: Area untuk menampilkan gambar atau portofolio
+   ============================================================ */
+.galeri {
+  position: relative;
+  background-color: #fab1a0;
+  color: #4a2018;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.galeri h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.galeri-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.galeri-item {
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 3rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 2px dashed rgba(74, 32, 24, 0.3);
+  /* border dashed: garis putus-putus — menandakan ini masih placeholder */
+}
+
+
+/* ============================================================
+   SECTION 6: KONTAK — Warna Biru Muda (#74b9ff)
+   ============================================================
+   HTML: <section id="kontak" class="kontak">
+   Fungsi: Formulir untuk menerima pesan dari pengunjung
+   ============================================================ */
+.kontak {
+  position: relative;
+  background-color: #74b9ff;
+  color: #0a2a4a;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.kontak h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.kontak-form {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  /* flex-direction column: elemen form disusun vertikal (atas ke bawah) */
+  gap: 0.75rem;
+  /* Jarak antar label, input, dan textarea */
+}
+
+.kontak-form label {
+  font-weight: 600;
+}
+
+.kontak-form input,
+.kontak-form textarea {
+  padding: 0.65rem 0.85rem;
+  border: 2px solid rgba(10, 42, 74, 0.2);
+  border-radius: 6px;
+  font-family: inherit;
+  /* inherit: mewarisi font dari elemen induk (body) */
+  font-size: 1rem;
+}
+
+.kontak-form .btn {
+  margin-top: 0.5rem;
+  background-color: #0a2a4a;
+  color: #ffffff;
+  align-self: flex-start;
+  /* Tombol tidak melebar penuh — hanya selebar teksnya */
+}
+
+
+/* ============================================================
+   SECTION 7: FOOTER — Warna Abu Gelap (#2d3436)
+   ============================================================
+   HTML: <footer class="footer">
+   Fungsi: Informasi hak cipta di bagian paling bawah halaman
+   ============================================================ */
+.footer {
+  position: relative;
+  background-color: #2d3436;
+  color: #dfe6e9;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+
+/* ============================================================
+   BAGIAN C: RESPONSIF (MOBILE)
+   ============================================================
+   @media = aturan CSS yang hanya berlaku pada kondisi tertentu.
+   Di sini: layar dengan lebar MAKSIMAL 600px (smartphone).
+   ============================================================ */
+@media (max-width: 600px) {
+  .navbar-inner {
+    flex-direction: column;
+    /* Di HP: logo di atas, menu di bawah (bukan kiri-kanan) */
+    gap: 0.75rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    /* Menu bisa turun ke baris berikutnya jika tidak muat */
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+    /* Judul hero diperkecil agar muat di layar HP */
+  }
+
+  .hero {
+    padding: 4rem 0;
+    /* Padding hero dikurangi di layar kecil */
+  }
+}
